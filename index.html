@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#211835">
+  <title>Libro privado</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="libro.js"></script>
+</head>
+<body>
+  <div id="landscape" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header id="top" hidden>
+    <button id="contents" type="button" class="brand" aria-label="Abrir índice"><span aria-hidden="true">✦</span><span id="brand"></span></button>
+    <span id="chapter" class="chapter-label"></span>
+  </header>
+  <main id="app" tabindex="-1">
+    <section class="cover neutral">
+      <div class="emblem" aria-hidden="true">✧</div>
+      <h1>Libro privado</h1>
+      <p>Abre el enlace completo que te compartieron para poder leerlo.</p>
+      <p id="status" role="status"></p>
+    </section>
+  </main>
+  <nav id="navigation" aria-label="Navegación de capítulos" hidden>
+    <button id="back" type="button">‹ <span>Atrás</span></button>
+    <div id="progress" aria-label="Progreso de lectura"></div>
+    <button id="forward" type="button"><span>Continuar</span> ›</button>
+  </nav>
+  <aside id="sound" aria-label="Reproductor de música" hidden>
+    <div class="sound-head">
+      <button id="sound-toggle" class="disc" type="button" aria-label="Expandir reproductor" aria-expanded="false"><span>♪</span></button>
+      <div class="sound-title"><strong id="track"></strong><small>Scott Buckley</small></div>
+      <button id="play" class="icon" type="button" aria-label="Reproducir">▶</button>
+    </div>
+    <div id="sound-panel" hidden>
+      <div class="sound-buttons">
+        <button id="previous-track" type="button" aria-label="Pista anterior">⏮</button>
+        <button id="next-track" type="button" aria-label="Pista siguiente">⏭</button>
+        <button id="credits" type="button">Créditos</button>
+      </div>
+      <label>Música <input id="volume" type="range" min="0" max="1" step=".01" value=".48"></label>
+      <label>Efectos <input id="effects" type="range" min="0" max="1" step=".01" value=".44"></label>
+      <p id="audio-status" role="status"></p>
+    </div>
+  </aside>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-bar"><h2 id="dialog-title"></h2><button id="close-dialog" class="icon" type="button" aria-label="Cerrar">×</button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <p id="announcement" class="sr" aria-live="polite"></p>
+</body>
+</html>
